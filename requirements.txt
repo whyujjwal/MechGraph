@@ -1,0 +1,8 @@
+torch
+torch-geometric
+rdkit
+transformers
+accelerate
+numpy
+tqdm
+datasets
