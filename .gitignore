@@ -89,9 +89,20 @@ evaluation_results/
 *.log
 training.log
 
+# Large model files (download from HuggingFace)
+models/
+*.safetensors
+*.bin
+
 # Large data files (keep structure, ignore content)
 data/*.txt
+data/*.csv
+data/pmechdb_data/
+data/pubchem-10m.txt
 !data/.gitkeep
+
+# Training artifacts
+training_progress.png
 
 # Secrets
 *.env

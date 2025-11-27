@@ -1,17 +1,125 @@
 """
 Dataset classes for MechGraph training.
+
+Supports three training modes:
+1. NeuroMatch (triplet learning for subgraph retrieval)
+2. Alignment (graph-text pairs)
+3. Instruction tuning (reaction mechanism prediction)
 """
 
 import os
 import csv
 import json
-from typing import Optional, Tuple, Iterator
+import random
+from typing import Optional, Tuple, Iterator, List
 
 import torch
 from torch.utils.data import IterableDataset, Dataset
-from datasets import load_dataset
+from torch_geometric.data import Data, Batch
 
 from mechgraph.data.processor import MoleculeProcessor
+
+
+class TripletDataset(Dataset):
+    """
+    Dataset for NeuroMatch training with triplets (query, positive, negative).
+    
+    Query is a subgraph of Positive (target).
+    Negative is a random different molecule.
+    
+    Args:
+        data_dir: Directory containing SMILES data
+        max_samples: Maximum number of triplets to generate
+        min_atoms: Minimum atoms in subgraph
+        max_remove_ratio: Maximum ratio of atoms to remove from target
+    """
+    
+    def __init__(
+        self,
+        data_dir: str = "data",
+        max_samples: int = 10000,
+        min_atoms: int = 3,
+        max_remove_ratio: float = 0.5
+    ):
+        super().__init__()
+        self.processor = MoleculeProcessor(add_hydrogens=False)
+        self.min_atoms = min_atoms
+        self.max_remove_ratio = max_remove_ratio
+        
+        # Load SMILES from pubchem file
+        self.smiles_list = []
+        pubchem_file = os.path.join(data_dir, "pubchem-10m.txt")
+        
+        print(f"Loading SMILES from {pubchem_file}...")
+        if os.path.exists(pubchem_file):
+            with open(pubchem_file, 'r') as f:
+                for i, line in enumerate(f):
+                    if i >= max_samples * 2:  # Load extra for variety
+                        break
+                    smiles = line.strip()
+                    if smiles and len(smiles) > 5:  # Filter very short SMILES
+                        self.smiles_list.append(smiles)
+        else:
+            print(f"Warning: {pubchem_file} not found. Using dummy data.")
+            self.smiles_list = [
+                "c1ccccc1",  # Benzene
+                "CC(=O)O",   # Acetic acid
+                "CCO",       # Ethanol
+                "CCCC",      # Butane
+                "c1ccc2ccccc2c1",  # Naphthalene
+            ]
+        
+        print(f"Loaded {len(self.smiles_list)} SMILES strings")
+        self.max_samples = min(max_samples, len(self.smiles_list))
+        
+        # Pre-generate triplets
+        self.triplets = []
+        self._generate_triplets()
+    
+    def _generate_triplets(self):
+        """Generate triplets from SMILES list."""
+        print("Generating triplets for NeuroMatch training...")
+        
+        attempts = 0
+        max_attempts = self.max_samples * 5
+        
+        while len(self.triplets) < self.max_samples and attempts < max_attempts:
+            attempts += 1
+            
+            # Random target molecule
+            target_smiles = random.choice(self.smiles_list)
+            
+            # Generate triplet
+            result = self.processor.generate_triplet(
+                target_smiles,
+                self.smiles_list,
+                self.min_atoms,
+                self.max_remove_ratio
+            )
+            
+            if result is not None:
+                self.triplets.append(result)
+        
+        print(f"Generated {len(self.triplets)} triplets")
+    
+    def __len__(self) -> int:
+        return len(self.triplets)
+    
+    def __getitem__(self, idx: int) -> Tuple[Data, Data, Data]:
+        return self.triplets[idx]
+
+
+def triplet_collate_fn(batch: List[Tuple[Data, Data, Data]]):
+    """Collate function for triplet batches."""
+    queries = [item[0] for item in batch]
+    positives = [item[1] for item in batch]
+    negatives = [item[2] for item in batch]
+    
+    query_batch = Batch.from_data_list(queries)
+    positive_batch = Batch.from_data_list(positives)
+    negative_batch = Batch.from_data_list(negatives)
+    
+    return query_batch, positive_batch, negative_batch
 
 
 class MechGraphDataset(IterableDataset):
@@ -46,6 +154,7 @@ class MechGraphDataset(IterableDataset):
         if stage == "alignment":
             print(f"Loading {dataset_name} for alignment stage...")
             try:
+                from datasets import load_dataset
                 self.hf_dataset = load_dataset(dataset_name, split=split, streaming=streaming)
             except Exception as e:
                 print(f"Error loading {dataset_name}: {e}")

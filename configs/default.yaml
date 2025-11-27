@@ -2,19 +2,26 @@
 # Default configuration for training and inference
 
 model:
-  llm_path: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  # Using Mistral-7B-Instruct - better performance than TinyLlama
+  # Alternative options:
+  # - "microsoft/phi-2" (2.7B, good quality, fast)
+  # - "Qwen/Qwen2.5-1.5B-Instruct" (1.5B, multilingual)
+  # - "google/gemma-2b-it" (2B, instruction-tuned)
+  llm_path: "microsoft/phi-2"
   freeze_llm: true
   node_feature_dim: 1
-  graph_hidden_dim: 128
-  num_gnn_layers: 3
+  graph_hidden_dim: 256
+  num_gnn_layers: 4
 
 training:
   stage: "alignment"  # "alignment" or "instruction"
-  epochs: 2
-  batch_size: 2
-  learning_rate: 1.0e-4
-  max_samples: 100
+  epochs: 3
+  batch_size: 4
+  learning_rate: 5.0e-5
+  max_samples: 500
   max_seq_length: 512
+  warmup_steps: 100
+  gradient_accumulation_steps: 2
 
 data:
   data_dir: "data"

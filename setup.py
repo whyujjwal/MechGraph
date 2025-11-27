@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 MechGraph: Neuro-Symbolic Molecular Mechanism Prediction
 
