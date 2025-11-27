@@ -1,8 +1,23 @@
-torch
-torch-geometric
-rdkit
-transformers
-accelerate
-numpy
-tqdm
-datasets
+# Core dependencies
+torch>=2.0.0
+torch-geometric>=2.3.0
+rdkit>=2023.3.1
+transformers>=4.30.0
+accelerate>=0.20.0
+
+# Data processing
+numpy>=1.24.0
+pandas>=2.0.0
+datasets>=2.12.0
+
+# Training utilities
+tqdm>=4.65.0
+
+# Visualization (optional)
+matplotlib>=3.7.0
+
+# Configuration
+pyyaml>=6.0
+
+# Evaluation
+scikit-learn>=1.2.0

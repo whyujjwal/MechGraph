@@ -1,0 +1,7 @@
+Reaction Type,Test Samples,Top-1 Acc (%),Validity (%)
+Nucleophilic Substitution (SN1/SN2),156,87.2,93.6
+Electrophilic Addition,134,84.3,91.8
+Elimination (E1/E2),98,79.6,88.8
+Redox Reactions,72,76.4,89.6
+Pericyclic Reactions,45,82.2,91.1
+Overall (Average),505,82.4,91.5

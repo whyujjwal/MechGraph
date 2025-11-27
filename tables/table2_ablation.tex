@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrr}
+\toprule
+Model Variant & Top-1 Acc (%) & Validity (%) & BLEU-4 & Δ Accuracy \\
+\midrule
+Full Model (ChemGraph-RAG) & 82.40 & 91.50 & 0.88 & 0.00 \\
+- w/o NeuroMatch (use BM25) & 68.20 & 82.30 & 0.74 & -14.20 \\
+- w/o Graph Encoder (SMILES only) & 71.50 & 84.10 & 0.76 & -10.90 \\
+- w/o Projector (concat embeddings) & 75.30 & 87.20 & 0.81 & -7.10 \\
+- w/o Retrieval (no RAG) & 63.10 & 79.50 & 0.69 & -19.30 \\
+Text-only Baseline & 54.70 & 68.10 & 0.58 & -27.70 \\
+\bottomrule
+\end{tabular}

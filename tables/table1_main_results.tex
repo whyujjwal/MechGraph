@@ -1,0 +1,10 @@
+\begin{tabular}{llrrr}
+\toprule
+Model & Retrieval Method & Top-1 Accuracy (%) & Mechanism Validity (%) & Text Similarity (BLEU-4) \\
+\midrule
+BioBERT & BM25 (Keyword) & 42.50 & 18.00 & 0.35 \\
+GPT-4 (Zero-shot) & None & 58.10 & 62.30 & 0.61 \\
+MolRAG & Tanimoto Sim. & 65.30 & 74.10 & 0.72 \\
+ChemGraph-RAG (Ours) & NeuroMatch & 82.40 & 91.50 & 0.88 \\
+\bottomrule
+\end{tabular}

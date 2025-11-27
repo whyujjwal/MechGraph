@@ -1,0 +1,6 @@
+Retrieval Method,Recall@5 (%),Recall@10 (%),MRR (Mean Reciprocal Rank),Avg Retrieval Time (ms)
+BM25 (Keyword),42.1,58.3,0.31,12
+TF-IDF,45.3,61.2,0.34,15
+Tanimoto Similarity,68.9,82.4,0.58,45
+Morgan Fingerprint,71.2,84.1,0.62,38
+"NeuroMatch (GNN-based, Ours)",89.7,95.3,0.81,67

@@ -1,0 +1,31 @@
+# MechGraph Configuration
+# Default configuration for training and inference
+
+model:
+  llm_path: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  freeze_llm: true
+  node_feature_dim: 1
+  graph_hidden_dim: 128
+  num_gnn_layers: 3
+
+training:
+  stage: "alignment"  # "alignment" or "instruction"
+  epochs: 2
+  batch_size: 2
+  learning_rate: 1.0e-4
+  max_samples: 100
+  max_seq_length: 512
+
+data:
+  data_dir: "data"
+  pubchem_file: "pubchem-10m.txt"
+  pmechdb_dir: "pmechdb_data"
+
+output:
+  checkpoint_dir: "checkpoints"
+  results_dir: "evaluation_results"
+  tables_dir: "tables"
+
+logging:
+  log_file: "training.log"
+  log_interval: 10
