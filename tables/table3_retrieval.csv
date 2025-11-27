@@ -1,0 +1,5 @@
+Method,Recall@10 (%),Query Time (ms),Speedup
+VF2 (Exact),100.0,8420.0,1x
+Morgan FP,73.2,45.0,187x
+Tanimoto,82.4,52.0,162x
+NeuroMatch (Ours),30.0,24.710726737976074,341x

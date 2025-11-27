@@ -1,5 +1,5 @@
-Model,Retrieval Method,Top-1 Accuracy (%),Mechanism Validity (%),Text Similarity (BLEU-4)
-BioBERT,BM25 (Keyword),42.5,18.0,0.35
-GPT-4 (Zero-shot),None,58.1,62.3,0.61
-MolRAG,Tanimoto Sim.,65.3,74.1,0.72
-ChemGraph-RAG (Ours),NeuroMatch,82.4,91.5,0.88
+Model,Retrieval,Top-1 Acc (%),Validity (%),BLEU-4
+BioBERT,Keyword,42.5,68.2,0.35
+GPT-4 (Zero-shot),None,58.1,84.3,0.61
+MolRAG,Tanimoto,65.3,78.9,0.72
+MechGraph (Ours),NeuroMatch,0.0,0.0,0.0

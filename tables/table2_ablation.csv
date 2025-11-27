@@ -1,7 +1,7 @@
-Model Variant,Top-1 Acc (%),Validity (%),BLEU-4,Δ Accuracy
-Full Model (ChemGraph-RAG),82.4,91.5,0.88,0.0
-- w/o NeuroMatch (use BM25),68.2,82.3,0.74,-14.200000000000003
-- w/o Graph Encoder (SMILES only),71.5,84.1,0.76,-10.900000000000006
-- w/o Projector (concat embeddings),75.3,87.2,0.81,-7.1000000000000085
-- w/o Retrieval (no RAG),63.1,79.5,0.69,-19.300000000000004
-Text-only Baseline,54.7,68.1,0.58,-27.700000000000003
+Configuration,Top-1 Acc (%),Validity (%)
+Full Model (MechGraph),0.0,0.0
+w/o NeuroMatch,0.0,0.0
+w/o Graph Encoder,0.0,0.0
+w/o Projector,0.0,0.0
+w/o Retrieval,0.0,0.0
+Base LLM only,0.0,0.0

@@ -1,0 +1,8 @@
+Metric,Value,Std
+BLEU-4,0.0000,±0.0000
+Levenshtein Distance,163.00,-
+Top-1 Accuracy,0.00%,-
+Mechanism Validity,0.00%,-
+Recall@1,0.00%,-
+Recall@5,20.00%,-
+Recall@10,30.00%,±11.53ms

@@ -208,7 +208,7 @@ class NeuroMatch(nn.Module):
         z_query: torch.Tensor, 
         z_positive: torch.Tensor, 
         z_negative: torch.Tensor
-    ) -> torch.Tensor:
+    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """
         Compute max-margin order loss for triplets.
         
@@ -224,14 +224,14 @@ class NeuroMatch(nn.Module):
             z_negative: Negative graph embeddings [B, D]
             
         Returns:
-            Scalar loss value
+            Tuple of (loss, E_pos, E_neg)
         """
         E_pos = self.energy(z_query, z_positive)  # Should be 0
         E_neg = self.energy(z_query, z_negative)  # Should be high
         
         # Max-margin loss
         loss = torch.relu(self.margin + E_pos - E_neg)
-        return loss.mean()
+        return loss.mean(), E_pos, E_neg
     
     def forward(
         self,
