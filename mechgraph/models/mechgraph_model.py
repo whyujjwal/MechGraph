@@ -61,7 +61,7 @@ class MechGraphModel(nn.Module):
             llm_path, 
             config=config,
             trust_remote_code=True,
-            torch_dtype=torch.float32
+            torch_dtype=torch.float16
         )
         
         self.llm_hidden_size = config.hidden_size
@@ -100,6 +100,12 @@ class MechGraphModel(nn.Module):
         
         # Standard Causal LM loss
         self.criterion = nn.CrossEntropyLoss(ignore_index=-100)
+        
+        # Ensure consistency in dtype
+        if self.llm.dtype == torch.float16:
+            print("Casting GNN and Projector to float16 for consistency...")
+            self.graph_encoder = self.graph_encoder.half()
+            self.projector = self.projector.half()
 
     def forward(
         self, 
@@ -122,6 +128,11 @@ class MechGraphModel(nn.Module):
         """
         batch_size = text_input_ids.shape[0]
         device = text_input_ids.device
+        
+        # Ensure graph features match model dtype
+        target_dtype = self.llm.dtype
+        if graph_batch.x.dtype != target_dtype:
+            graph_batch.x = graph_batch.x.to(dtype=target_dtype)
 
         # --- A. Process Graphs ---
         if self.use_cross_attention:
@@ -224,20 +235,27 @@ class MechGraphModel(nn.Module):
         Returns:
             Graph tokens [Batch_Size, num_query_tokens, llm_hidden_dim]
         """
+        # Ensure graph features match model dtype
+        target_dtype = self.llm.dtype
+        if graph_batch.x.dtype != target_dtype:
+            graph_batch.x = graph_batch.x.to(dtype=target_dtype)
+            
         if self.use_cross_attention:
             node_features = self.graph_encoder.get_node_features(
                 graph_batch.x, 
                 graph_batch.edge_index, 
                 graph_batch.batch
             )
-            return self.projector(node_features, graph_batch.batch)
+            tokens = self.projector(node_features, graph_batch.batch)
         else:
             graph_feats = self.graph_encoder(
                 graph_batch.x, 
                 graph_batch.edge_index, 
                 graph_batch.batch
             )
-            return self.projector(graph_feats)
+            tokens = self.projector(graph_feats)
+            
+        return tokens
     
     def generate(
         self,

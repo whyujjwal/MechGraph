@@ -47,9 +47,9 @@ CONFIG = {
     "num_query_tokens": 8,
     
     # Training - optimized for M2 Max
-    "neuromatch_epochs": 30,
-    "alignment_epochs": 15,
-    "instruction_epochs": 10,
+    "neuromatch_epochs": 5,
+    "alignment_epochs": 3,
+    "instruction_epochs": 3,
     
     "neuromatch_batch_size": 128,  # M2 Max can handle larger batches
     "alignment_batch_size": 4,      # Smaller for 7B model
@@ -60,9 +60,9 @@ CONFIG = {
     "instruction_lr": 2e-5,
     
     # Data - use more data for better results
-    "max_neuromatch_samples": 10000,
-    "max_alignment_samples": 5000,
-    "max_instruction_samples": 2000,
+    "max_neuromatch_samples": 1000,
+    "max_alignment_samples": 500,
+    "max_instruction_samples": 200,
     
     # Paths
     "checkpoint_dir": "checkpoints",
